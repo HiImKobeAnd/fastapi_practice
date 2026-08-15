@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Index</title>
+		<script src="/static/htmx.min.js"></script>
+	</head>
+	<body>
+		<h1>Welcome</h1>
+		<h1 hx-get="/wifi" hx-trigger="every 1s">Wifi Enabled: {{ wifi_status }}</h1>
+		<button hx-post="/wifi" hx-swap="none">Toggle Wifi</button>
+		{% include "motion_list.html" %}
+		<button hx-get="/motion/list" hx-target="#motion-list" hx-swap="outerHTML">Refresh Motions</button>
+		<form hx-post="/motion" hx-target="#motion-list" hx-swap="outerHTML">
+			<label for="motion">Motion:</label>
+			<input type="text" id="motion" name="motion">
+			<input type="submit">
+		</form>
+	</body>
+</html>
